@@ -1,0 +1,21 @@
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: generate-configmap-all-namespaces
+spec:
+  generateExisting: true
+  rules:
+    - name: generate-example-configmap
+      match:
+        resources:
+          kinds:
+            - Namespace
+      generate:
+        apiVersion: v1
+        kind: ConfigMap
+        name: example-configmap
+        namespace: "{{request.object.metadata.name}}"
+        synchronize: true
+        data:
+          data:
+            key: value
