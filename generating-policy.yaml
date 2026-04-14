@@ -1,0 +1,36 @@
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  name: generate-configmap-all-namespaces-2
+spec:
+  evaluation:
+    generateExisting:
+      enabled: true
+    synchronize:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["namespaces"]
+  variables:
+    - name: nsName
+      expression: "object.metadata.name"
+    - name: downstream
+      expression: >-
+        [
+          {
+            "kind": dyn("ConfigMap"),
+            "apiVersion": dyn("v1"),
+            "metadata": dyn({
+              "name": "example-configmap-2",
+              "namespace": string(variables.nsName)
+            }),
+            "data": dyn({
+              "key": "value"
+            })
+          }
+        ]
+  generate:
+    - expression: "generator.Apply(variables.nsName, variables.downstream)"

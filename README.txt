@@ -16,7 +16,7 @@ Create many namespaces by running `create-namespace.sh`.
 
 Notice that no configmaps are created:
 ```
-kubectl get configmaps | grep example
+kubectl get configmaps -A | grep example
 ```
 
 See in the logs:
