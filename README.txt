@@ -1,3 +1,5 @@
+Code the reproduces error reported in <https://github.com/kyverno/kyverno/issues/15863>.
+
 Behavior tested on `v1.17.1`.
 
 Start with an empty cluster eg:
